@@ -18,17 +18,17 @@ panels and ten smaller ones. Each panel has a drawn scene, a number on the pictu
 | 3 | Kyiv's day of mourning for 13 civilians killed by Russian strikes on 2–3 December | Kyiv City Administration, Irish Times, UNN |
 | 4 | Kospi closes down 5.01% after a WSJ report on OpenAI revenue; Nikkei −2.7% | Korea Times, JoongAng Daily |
 | 5 | Saudi-led coalition intercepts a Houthi cruise missile over the Riyadh region | Anadolu (coalition statement) |
-| 6 | Iran's IRGC Navy says a tanker hit a mine on the Strait of Hormuz southern route (unverified) | Tasnim via Anadolu |
-| 7 | Gaza hospitals have fuel for minimum services for 5–6 days; storms flood 2,800+ shelters | Democracy Now, UN |
-| 8 | Satellite imagery shows Russia expanding five military sites near NATO's north-eastern flank | Reuters (via Just Security) |
+| 6 | Sydney passes 40°C (41.7°C at the airport), hottest December day since 2005; total fire bans | ABC, Bureau of Meteorology |
+| 7 | Gaza hospitals can keep minimum services for 5–6 days; WHO fuel deliveries halted | Democracy Now, UN |
+| 8 | 69th Mercosur summit opens in Montevideo; Argentina's Milei takes the rotating presidency | Infobae, Buenos Aires Herald |
 | 9 | John Bolton's sentencing in Greenbelt, Maryland (prosecutors seek 5 years) | CBS, NPR, ABC |
 | 10 | Philippine VP Sara Duterte testifies at her Senate impeachment trial | GMA, Manila Times, AP |
 | 11 | Hezbollah supporters call a "day of rage" after three days of Beirut clashes | Democracy Now |
-| 12 | IMO talks end without a shipping carbon price; any levy pushed to 2029 at the earliest | Reuters (via Just Security) |
+| 12 | The Gambia votes on Saturday 5 December; Adama Barrow seeks a third term against eight rivals | Reuters, Africa Center for Strategic Studies |
 | 13 | World Chess Championship Game 9 in Geneva, Sindarov leading Gukesh 5–3 | FIDE, ESPN |
 
 The 16 shorter items come from the same day's briefings (Anadolu Morning Briefing, Just Security Early
-Edition, Democracy Now headlines, allAfrica, eNCA). Left out because they happened on 3 December: the Huang
+Edition, Democracy Now headlines, allAfrica, Human Rights Watch). Left out because they happened on 3 December: the Huang
 Senate hearing, the Sarov nuclear-centre fire, the Houthi strike that killed Syrian officers, Edmundo
 González's return to Caracas and the Obolon mall strike itself.
 

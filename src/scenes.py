@@ -137,18 +137,18 @@ def riyadh():
     return _svg(b, d)
 
 
-def hormuz():
-    """A tanker burning at sea, a spiked mine in the water."""
-    d = _sky("hsky", "#e9a463", "#f7dcae")
-    b = '<rect width="320" height="120" fill="url(#hsky)"/>'
-    b += '<polygon points="0,64 50,46 110,58 170,40 240,56 320,48 320,70 0,70" fill="#b88a5a"/>'
-    b += '<rect y="68" width="320" height="52" fill="#1d6a86"/>' + _waves(108, "#8fd0e4", 30)
-    b += '<path d="M70 82 h170 l-14 18 h-142 z" fill="#7c2b2b"/><rect x="80" y="77" width="150" height="6" fill="#3a3a3a"/>'
-    b += '<rect x="206" y="62" width="24" height="16" fill="#f0f0f0"/><rect x="214" y="52" width="5" height="11" fill="#333"/>'
-    b += _smoke(118, 54, 6, 8) + _fire(112, 80, 1.1) + _fire(132, 80, .8)
-    b += '<circle cx="34" cy="96" r="10" fill="#2d2d2d"/>'
-    b += "".join(f'<line x1="34" y1="96" x2="{34 + dx}" y2="{96 + dy}" stroke="#2d2d2d" stroke-width="3"/>'
-                 for dx, dy in [(0, -15), (13, -8), (-13, -8), (15, 3), (-15, 3)])
+def heat():
+    """A blazing sun over a harbour arch bridge, heat haze and a thermometer in the red."""
+    d = _sky("htsky", "#f08a3c", "#fbd38d")
+    b = '<rect width="320" height="120" fill="url(#htsky)"/><circle cx="64" cy="34" r="22" fill="#fff1b8"/>'
+    b += "".join(f'<line x1="64" y1="34" x2="{64 + dx}" y2="{34 + dy}" stroke="#fff1b8" stroke-width="2.5"/>'
+                 for dx, dy in [(36, 0), (-36, 0), (0, 32), (26, 22), (-26, 22), (26, -20), (-26, -20)])
+    b += '<rect y="88" width="320" height="32" fill="#2f7fa0"/>' + _waves(106, "#9fd3e6", 30)
+    b += '<path d="M40 88 Q150 18 260 88" fill="none" stroke="#5a5f66" stroke-width="7"/>'
+    b += '<path d="M56 88 Q150 34 244 88" fill="none" stroke="#5a5f66" stroke-width="3"/>'
+    b += "".join(f'<line x1="{x}" y1="{88 - (1 - ((x - 150) / 110) ** 2) * 70 + 6:.1f}" x2="{x}" y2="80" stroke="#5a5f66" stroke-width="1.5"/>' for x in range(70, 240, 16))
+    b += '<rect x="20" y="78" width="270" height="5" fill="#4a4f56"/><rect x="30" y="60" width="12" height="28" fill="#c9b48a"/><rect x="258" y="60" width="12" height="28" fill="#c9b48a"/>'
+    b += '<rect x="286" y="14" width="16" height="70" rx="8" fill="#fff"/><rect x="291" y="22" width="6" height="62" fill="#d62828"/><circle cx="294" cy="90" r="12" fill="#d62828"/>'
     return _svg(b, d)
 
 
@@ -170,19 +170,25 @@ def gaza():
     return _svg(b, d)
 
 
-def nato():
-    """Snowy northern ground with new hangars and vehicle rows, framed like a satellite image."""
-    b = '<rect width="320" height="120" fill="#dfe6ec"/>'
-    b += '<path d="M0 0 h320 v30 q-60 10 -120 0 t-200 6 z" fill="#c9d6df"/>'
-    rnd = random.Random(11)
-    b += "".join(f'<circle cx="{rnd.uniform(0, 320):.0f}" cy="{rnd.uniform(30, 120):.0f}" r="{rnd.uniform(3, 7):.1f}" fill="#4f6b4a" opacity=".8"/>' for _ in range(26))
-    b += '<rect x="60" y="40" width="200" height="66" fill="#b8c2c9" stroke="#8d99a2"/>'
-    for i in range(4):
-        b += f'<rect x="{72 + i * 46}" y="48" width="36" height="18" rx="9" fill="#8a949c"/>'
-    for r in range(2):
-        b += "".join(f'<rect x="{74 + i * 18}" y="{76 + r * 14}" width="12" height="7" fill="#556b3a"/>' for i in range(10))
-    for x, y, dx, dy in [(52, 32, 1, 1), (268, 32, -1, 1), (52, 114, 1, -1), (268, 114, -1, -1)]:
-        b += f'<path d="M{x} {y + dy * 12} v{-dy * 12} h{dx * 12}" stroke="#b3261e" stroke-width="2.5" fill="none"/>'
+def summit():
+    """A long summit table with five delegations' flags on stands."""
+    b = '<rect width="320" height="120" fill="#e8e1d2"/><rect y="0" width="320" height="56" fill="#264a7a"/>'
+    b += '<rect x="0" y="52" width="320" height="6" fill="#c9a640"/>'
+    flags = [  # Argentina, Brazil, Uruguay, Paraguay, Bolivia
+        '<rect width="22" height="5" fill="#74acdf"/><rect y="5" width="22" height="5" fill="#fff"/><rect y="10" width="22" height="5" fill="#74acdf"/><circle cx="11" cy="7.5" r="2" fill="#f6b40e"/>',
+        '<rect width="22" height="15" fill="#009c3b"/><polygon points="11,2 20,7.5 11,13 2,7.5" fill="#ffdf00"/><circle cx="11" cy="7.5" r="3" fill="#002776"/>',
+        '<rect width="22" height="15" fill="#fff"/>' + "".join(f'<rect y="{1.7 + i * 3.4:.1f}" width="22" height="1.7" fill="#0038a8"/>' for i in range(4)) + '<rect width="9" height="8" fill="#fff"/><circle cx="4.5" cy="4" r="2.4" fill="#fcd116"/>',
+        '<rect width="22" height="5" fill="#d52b1e"/><rect y="5" width="22" height="5" fill="#fff"/><rect y="10" width="22" height="5" fill="#0038a8"/>',
+        '<rect width="22" height="5" fill="#d52b1e"/><rect y="5" width="22" height="5" fill="#f9e300"/><rect y="10" width="22" height="5" fill="#007934"/>',
+    ]
+    for i, f in enumerate(flags):
+        x = 30 + i * 58
+        b += f'<line x1="{x}" y1="18" x2="{x}" y2="74" stroke="#777" stroke-width="2"/><g transform="translate({x + 1} 18)">{f}</g>'
+    b += '<path d="M0 88 h320 v10 h-320 z" fill="#6b4226"/><rect x="0" y="74" width="320" height="16" fill="#8a5630"/>'
+    for i in range(6):
+        x = 22 + i * 56
+        b += f'<circle cx="{x + 14}" cy="64" r="7" fill="#2b2b2b"/><rect x="{x + 4}" y="70" width="20" height="8" rx="3" fill="#2b2b2b"/>'
+        b += f'<rect x="{x}" y="80" width="18" height="6" fill="#fff"/>'
     return _svg(b)
 
 
@@ -230,16 +236,16 @@ def beirut():
     return _svg(b, d)
 
 
-def ship():
-    """A container ship trailing a dark exhaust plume over a grey sea."""
-    d = _sky("ssky", "#9db4c8", "#dfe8ef")
-    b = '<rect width="320" height="120" fill="url(#ssky)"/><rect y="78" width="320" height="42" fill="#3d6a85"/>' + _waves(104, "#a9cbdd", 30)
-    b += '<path d="M40 76 h220 l-16 20 h-196 z" fill="#25313f"/>'
-    cols = ["#c0392b", "#2e86c1", "#d4ac0d", "#27ae60", "#8e44ad"]
-    for r in range(3):
-        b += "".join(f'<rect x="{56 + i * 22}" y="{66 - r * 10}" width="20" height="10" fill="{cols[(i + r) % 5]}" stroke="#1b232d" stroke-width=".6"/>' for i in range(8))
-    b += '<rect x="236" y="50" width="20" height="26" fill="#eef1f4"/><rect x="242" y="36" width="8" height="15" fill="#25313f"/>'
-    b += "".join(f'<circle cx="{246 - i * 16}" cy="{30 - i * 4}" r="{6 + i * 2.4:.1f}" fill="#3a3d42" opacity="{0.8 - i * 0.1:.1f}"/>' for i in range(6))
+def ballot():
+    """Gambia votes with marbles dropped into colour-coded drums, one per candidate."""
+    d = _sky("glsky", "#8fc6e6", "#e9f3f8")
+    b = '<rect width="320" height="120" fill="url(#glsky)"/><rect y="96" width="320" height="24" fill="#c99b62"/>'
+    for i, c in enumerate(["#3a7d44", "#e2b33c", "#c0392b", "#2e6fb7", "#8e44ad"]):
+        x = 26 + i * 58
+        b += f'<rect x="{x}" y="50" width="40" height="52" rx="6" fill="{c}"/><ellipse cx="{x + 20}" cy="50" rx="20" ry="6" fill="#222"/>'
+        b += f'<rect x="{x + 6}" y="62" width="28" height="16" fill="#fff" opacity=".85"/><circle cx="{x + 20}" cy="70" r="5" fill="{c}"/>'
+        b += f'<rect x="{x + 17}" y="40" width="6" height="10" fill="#555"/>'
+    b += '<circle cx="78" cy="28" r="6" fill="#d8dde3" stroke="#8a929c"/><path d="M70 16 q8 -10 16 0" stroke="#5a3b24" stroke-width="5" fill="none"/>'
     return _svg(b, d)
 
 
@@ -266,5 +272,5 @@ def chess():
     return _svg(b)
 
 
-SCENES = {f.__name__: f for f in (jobs, rbi, mourn, market, riyadh, hormuz, gaza, nato, court_us, court_ph,
-                                  beirut, ship, chess)}
+SCENES = {f.__name__: f for f in (jobs, rbi, mourn, market, riyadh, heat, gaza, summit, court_us, court_ph,
+                                  beirut, ballot, chess)}
